@@ -1,0 +1,88 @@
+\begin{table}[htbp]
+\centering \small
+\begin{tabular}{rrrrrr}
+\toprule
+\makecell[r]{Threshold\\$n$} & \makecell[r]{Canon\\authors} & \makecell[r]{Positive\\class ratio} & ROC-AUC & \makecell[r]{Average\\precision} & F1 \\
+\midrule
+20 & 35 & 0.156 & 0.698 $\pm$ 0.083 & 0.303 $\pm$ 0.125 & 0.354 $\pm$ 0.113 \\
+\textit{baseline} & & & 0.500 & 0.156 & 0.238 \\
+\bottomrule
+\end{tabular}
+\caption{Classification of canon status at the selected threshold (author mentioned by at least 20 proxies). Mean $\pm$ SD over 25 folds (5 repetitions of 5-fold author-grouped cross-validation). Baselines: chance (ROC-AUC), share of canonical texts (average precision), coin-flip classifier (F1).}
+\label{tab:rf-final}
+\end{table}
+
+\begin{table}[htbp]
+\centering \small
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.5cm}rrrr}
+\toprule
+Feature (group) & Mean & SD & Min & Max \\
+\midrule
+\textbf{Sentence length} (ZIX, Avg.\ sentence length, Avg.\ NDD, Avg.\ MDD) & 0.076 & 0.040 & -0.007 & 0.158 \\
+\textbf{Lexical diversity} (CTTR, Unigram entropy, Bigram entropy, Approximate entropy, Noun TTR, Verb TTR) & 0.028 & 0.016 & -0.019 & 0.056 \\
+\textbf{Readability} (Flesch Reading Ease, Wiener Sachtextformel A, Wiener Sachtextformel B, Wiener Sachtextformel C) & 0.028 & 0.020 & 0.000 & 0.076 \\
+Sentiment SD & 0.011 & 0.008 & -0.007 & 0.025 \\
+Function word ratio & 0.005 & 0.009 & -0.023 & 0.025 \\
+Active--passive ratio & 0.003 & 0.007 & -0.011 & 0.021 \\
+\textit{dass}-ratio & 0.001 & 0.005 & -0.012 & 0.007 \\
+Sentiment & -0.000 & 0.001 & -0.003 & 0.002 \\
+Start sentiment & -0.000 & 0.001 & -0.001 & 0.001 \\
+CEFR level & -0.000 & 0.002 & -0.005 & 0.003 \\
+\textbf{Sentiment ending} (End sentiment, End--mean difference) & -0.000 & 0.001 & -0.002 & 0.001 \\
+\textbf{Tense} (Past-tense ratio, Present-tense ratio) & -0.000 & 0.010 & -0.035 & 0.011 \\
+Avg.\ word length & -0.000 & 0.003 & -0.010 & 0.003 \\
+SD MDD & -0.001 & 0.005 & -0.016 & 0.008 \\
+Adj.--adv.\ ratio & -0.001 & 0.003 & -0.010 & 0.003 \\
+MTLD & -0.001 & 0.001 & -0.005 & 0.001 \\
+SD NDD & -0.002 & 0.003 & -0.008 & 0.002 \\
+\textbf{Nominal style} (Nominal style ratio, Nominal--verb ratio, Personal pronoun ratio) & -0.002 & 0.009 & -0.023 & 0.018 \\
+\bottomrule
+\end{tabular}
+\caption{Permutation importance at the selected threshold: drop in ROC-AUC when a feature, or a group of correlated features ($|\rho| \geq 0.7$), is shuffled; mean, SD, minimum and maximum over 25 cross-validation folds (5$\times$5).}
+\label{tab:rf-importance}
+\end{table}
+
+\begin{table}[htbp]
+\centering \small
+\begin{tabular}{llrrrr}
+\toprule
+Feature & Family & Mean & SD & Min & Max \\
+\midrule
+Avg.\ sentence length & Sentence length & 0.037 & 0.021 & -0.010 & 0.084 \\
+Sentiment SD &  & 0.010 & 0.007 & -0.006 & 0.024 \\
+Function word ratio &  & 0.005 & 0.009 & -0.022 & 0.026 \\
+Approximate entropy & Lexical diversity & 0.004 & 0.007 & -0.017 & 0.016 \\
+Flesch Reading Ease & Readability & 0.003 & 0.005 & -0.005 & 0.017 \\
+Wiener Sachtextformel C & Readability & 0.003 & 0.005 & -0.006 & 0.014 \\
+Active--passive ratio &  & 0.003 & 0.007 & -0.012 & 0.019 \\
+Unigram entropy & Lexical diversity & 0.002 & 0.004 & -0.010 & 0.008 \\
+Avg.\ MDD & Sentence length & 0.001 & 0.005 & -0.012 & 0.012 \\
+Avg.\ NDD & Sentence length & 0.001 & 0.004 & -0.007 & 0.010 \\
+CTTR & Lexical diversity & 0.001 & 0.003 & -0.006 & 0.007 \\
+Verb TTR & Lexical diversity & 0.001 & 0.005 & -0.014 & 0.006 \\
+\textit{dass}-ratio &  & 0.001 & 0.005 & -0.013 & 0.007 \\
+Personal pronoun ratio & Nominal style & 0.000 & 0.006 & -0.015 & 0.016 \\
+End sentiment & Sentiment ending & 0.000 & 0.000 & -0.001 & 0.001 \\
+Sentiment &  & 0.000 & 0.001 & -0.003 & 0.002 \\
+Start sentiment &  & -0.000 & 0.000 & -0.001 & 0.001 \\
+CEFR level &  & -0.000 & 0.002 & -0.005 & 0.003 \\
+End--mean difference & Sentiment ending & -0.000 & 0.000 & -0.002 & 0.001 \\
+Noun TTR & Lexical diversity & -0.000 & 0.003 & -0.006 & 0.004 \\
+Avg.\ word length &  & -0.000 & 0.003 & -0.011 & 0.003 \\
+SD MDD &  & -0.000 & 0.005 & -0.016 & 0.008 \\
+Present-tense ratio & Tense & -0.000 & 0.007 & -0.026 & 0.007 \\
+Bigram entropy & Lexical diversity & -0.000 & 0.003 & -0.005 & 0.005 \\
+Wiener Sachtextformel A & Readability & -0.001 & 0.003 & -0.011 & 0.005 \\
+ZIX & Sentence length & -0.001 & 0.006 & -0.018 & 0.015 \\
+Wiener Sachtextformel B & Readability & -0.001 & 0.004 & -0.012 & 0.005 \\
+Adj.--adv.\ ratio &  & -0.001 & 0.002 & -0.010 & 0.003 \\
+Past-tense ratio & Tense & -0.001 & 0.005 & -0.012 & 0.006 \\
+MTLD &  & -0.001 & 0.002 & -0.005 & 0.002 \\
+Nominal style ratio & Nominal style & -0.001 & 0.002 & -0.004 & 0.003 \\
+SD NDD &  & -0.002 & 0.002 & -0.007 & 0.002 \\
+Nominal--verb ratio & Nominal style & -0.003 & 0.003 & -0.007 & 0.001 \\
+\bottomrule
+\end{tabular}
+\caption{Permutation importance of single features at the selected threshold: drop in ROC-AUC when the feature alone is shuffled; mean, SD, minimum and maximum over 25 cross-validation folds (5$\times$5). Family: group of correlated features it belongs to (Table~\ref{tab:rf-importance}); features in a family can substitute for each other, so their single values are low.}
+\label{tab:rf-importance-single}
+\end{table}

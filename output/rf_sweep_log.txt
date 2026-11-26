@@ -1,0 +1,236 @@
+5420 texts | 666 authors
+64 proxies counted (incl. 2 Wikipedia); max per author 62
+{1: 0.748, 2: 0.606, 3: 0.505, 4: 0.456, 5: 0.426, 6: 0.377, 7: 0.323, 8: 0.3, 9: 0.267, 10: 0.261, 11: 0.22, 12: 0.217, 13: 0.215, 14: 0.197, 15: 0.19, 16: 0.189, 17: 0.188, 18: 0.187, 19: 0.164, 20: 0.156, 21: 0.156, 22: 0.151, 23: 0.144, 24: 0.139, 25: 0.138, 26: 0.136, 27: 0.136, 28: 0.136, 29: 0.128, 30: 0.127, 31: 0.126, 32: 0.126, 33: 0.126, 34: 0.12, 35: 0.12, 36: 0.12, 37: 0.109, 38: 0.094, 39: 0.088, 40: 0.083}
+18 feature groups (|rho| >= 0.7):
+  end_avg (+1): ['end_avg', 'end_mean_difference']
+  past_tense_ratio (+1): ['past_tense_ratio', 'present_tense_ratio']
+  unigram_entropy_normalized (+5): ['CTTR', 'unigram_entropy_normalized', 'bigram_entropy_normalized', 'approximate_entropy', 'noun_ttr', 'verb_ttr']
+  average_sentence_length (+3): ['zix_score', 'average_sentence_length', 'avg_ndd', 'avg_mdd']
+  wiener_sachtext_formel_variants_b (+3): ['flesch_reading_ease', 'wiener_sachtext_formel_variants_a', 'wiener_sachtext_formel_variants_b', 'wiener_sachtext_formel_variants_c']
+  nominal_verb_ratio (+2): ['nominal_style_ratio', 'nominal_verb_ratio', 'personal_pronoun_ratio']
+sweeping thresholds 1-24 (>= 30 positive authors)
+Predicting target: canon_binary
+  positive rate 0.7480 | F1 always-positive 0.8558 | F1 coin-flip 0.5993
+  ROC-AUC 0.605 | F1 0.697 | AP 0.803
+
+Predicting target: canon_binary
+  positive rate 0.6061 | F1 always-positive 0.7547 | F1 coin-flip 0.5480
+  ROC-AUC 0.623 | F1 0.624 | AP 0.711
+
+Predicting target: canon_binary
+  positive rate 0.5046 | F1 always-positive 0.6708 | F1 coin-flip 0.5023
+  ROC-AUC 0.618 | F1 0.566 | AP 0.617
+
+Predicting target: canon_binary
+  positive rate 0.4557 | F1 always-positive 0.6261 | F1 coin-flip 0.4768
+  ROC-AUC 0.595 | F1 0.518 | AP 0.533
+
+Predicting target: canon_binary
+  positive rate 0.4264 | F1 always-positive 0.5979 | F1 coin-flip 0.4603
+  ROC-AUC 0.582 | F1 0.483 | AP 0.492
+
+Predicting target: canon_binary
+  positive rate 0.3769 | F1 always-positive 0.5475 | F1 coin-flip 0.4298
+  ROC-AUC 0.616 | F1 0.474 | AP 0.492
+
+Predicting target: canon_binary
+  positive rate 0.3229 | F1 always-positive 0.4881 | F1 coin-flip 0.3924
+  ROC-AUC 0.632 | F1 0.449 | AP 0.447
+
+Predicting target: canon_binary
+  positive rate 0.2996 | F1 always-positive 0.4611 | F1 coin-flip 0.3747
+  ROC-AUC 0.638 | F1 0.440 | AP 0.429
+
+Predicting target: canon_binary
+  positive rate 0.2673 | F1 always-positive 0.4219 | F1 coin-flip 0.3484
+  ROC-AUC 0.648 | F1 0.390 | AP 0.377
+
+Predicting target: canon_binary
+  positive rate 0.2611 | F1 always-positive 0.4140 | F1 coin-flip 0.3430
+  ROC-AUC 0.643 | F1 0.376 | AP 0.363
+
+Predicting target: canon_binary
+  positive rate 0.2199 | F1 always-positive 0.3606 | F1 coin-flip 0.3055
+  ROC-AUC 0.656 | F1 0.376 | AP 0.335
+
+Predicting target: canon_binary
+  positive rate 0.2168 | F1 always-positive 0.3563 | F1 coin-flip 0.3024
+  ROC-AUC 0.660 | F1 0.371 | AP 0.337
+
+Predicting target: canon_binary
+  positive rate 0.2149 | F1 always-positive 0.3538 | F1 coin-flip 0.3006
+  ROC-AUC 0.663 | F1 0.381 | AP 0.335
+
+Predicting target: canon_binary
+  positive rate 0.1972 | F1 always-positive 0.3295 | F1 coin-flip 0.2829
+  ROC-AUC 0.671 | F1 0.371 | AP 0.313
+
+Predicting target: canon_binary
+  positive rate 0.1899 | F1 always-positive 0.3191 | F1 coin-flip 0.2752
+  ROC-AUC 0.670 | F1 0.349 | AP 0.306
+
+Predicting target: canon_binary
+  positive rate 0.1895 | F1 always-positive 0.3186 | F1 coin-flip 0.2748
+  ROC-AUC 0.668 | F1 0.357 | AP 0.300
+
+Predicting target: canon_binary
+  positive rate 0.1876 | F1 always-positive 0.3160 | F1 coin-flip 0.2729
+  ROC-AUC 0.682 | F1 0.359 | AP 0.305
+
+Predicting target: canon_binary
+  positive rate 0.1875 | F1 always-positive 0.3157 | F1 coin-flip 0.2727
+  ROC-AUC 0.682 | F1 0.365 | AP 0.309
+
+Predicting target: canon_binary
+  positive rate 0.1642 | F1 always-positive 0.2821 | F1 coin-flip 0.2472
+  ROC-AUC 0.682 | F1 0.350 | AP 0.304
+
+Predicting target: canon_binary
+  positive rate 0.1563 | F1 always-positive 0.2703 | F1 coin-flip 0.2381
+  ROC-AUC 0.697 | F1 0.353 | AP 0.303
+
+Predicting target: canon_binary
+  positive rate 0.1563 | F1 always-positive 0.2703 | F1 coin-flip 0.2381
+  ROC-AUC 0.697 | F1 0.353 | AP 0.303
+
+Predicting target: canon_binary
+  positive rate 0.1507 | F1 always-positive 0.2620 | F1 coin-flip 0.2316
+  ROC-AUC 0.687 | F1 0.344 | AP 0.280
+
+Predicting target: canon_binary
+  positive rate 0.1441 | F1 always-positive 0.2519 | F1 coin-flip 0.2237
+  ROC-AUC 0.682 | F1 0.342 | AP 0.274
+
+Predicting target: canon_binary
+  positive rate 0.1386 | F1 always-positive 0.2434 | F1 coin-flip 0.2170
+  ROC-AUC 0.674 | F1 0.315 | AP 0.251
+
+Best threshold by roc_auc_mean: 20
+\begin{table}[htbp]
+\centering \small
+\begin{tabular}{rrrrrrr}
+\toprule
+Rank & Threshold & \makecell[r]{Positive\\Class Ratio} & \makecell[r]{Positive\\Authors} & ROC-AUC & \makecell[r]{Average\\Precision} & F1 \\
+\midrule
+1 & 21 & 0.156 & 35 & 0.697 & 0.303 & 0.353 \\
+1 & 20 & 0.156 & 35 & 0.697 & 0.303 & 0.353 \\
+3 & 22 & 0.151 & 34 & 0.687 & 0.280 & 0.344 \\
+4 & 17 & 0.188 & 40 & 0.682 & 0.305 & 0.359 \\
+5 & 19 & 0.164 & 38 & 0.682 & 0.304 & 0.350 \\
+6 & 23 & 0.144 & 33 & 0.682 & 0.274 & 0.342 \\
+7 & 18 & 0.187 & 39 & 0.682 & 0.309 & 0.365 \\
+8 & 24 & 0.139 & 30 & 0.674 & 0.251 & 0.315 \\
+9 & 14 & 0.197 & 46 & 0.671 & 0.313 & 0.371 \\
+10 & 15 & 0.190 & 43 & 0.670 & 0.306 & 0.349 \\
+11 & 16 & 0.189 & 41 & 0.668 & 0.300 & 0.357 \\
+12 & 13 & 0.215 & 50 & 0.663 & 0.335 & 0.381 \\
+13 & 12 & 0.217 & 53 & 0.660 & 0.337 & 0.371 \\
+14 & 11 & 0.220 & 55 & 0.656 & 0.335 & 0.376 \\
+15 & 9 & 0.267 & 66 & 0.648 & 0.377 & 0.390 \\
+16 & 10 & 0.261 & 61 & 0.643 & 0.363 & 0.376 \\
+17 & 8 & 0.300 & 77 & 0.638 & 0.429 & 0.440 \\
+18 & 7 & 0.323 & 85 & 0.632 & 0.447 & 0.449 \\
+19 & 2 & 0.606 & 237 & 0.623 & 0.711 & 0.624 \\
+20 & 3 & 0.505 & 180 & 0.618 & 0.617 & 0.566 \\
+21 & 6 & 0.377 & 108 & 0.616 & 0.492 & 0.474 \\
+22 & 1 & 0.748 & 348 & 0.605 & 0.803 & 0.697 \\
+23 & 4 & 0.456 & 156 & 0.595 & 0.533 & 0.518 \\
+24 & 5 & 0.426 & 134 & 0.582 & 0.492 & 0.483 \\
+\bottomrule
+\end{tabular}
+\caption{Classification results for all thresholds (minimum number of proxies listing the author), ranked by ROC-AUC.}
+\label{tab:rf-thresholds}
+\end{table}
+Predicting target: canon_binary
+  positive rate 0.1563 | F1 always-positive 0.2703 | F1 coin-flip 0.2381
+  ROC-AUC 0.698 | F1 0.354 | AP 0.303
+
+35 positive authors at threshold 20: 100% in >= 1 literary history, 97% in >= 3; 100% on >= 1 reading list; median 27 lists / 9 histories
+\begin{table}[htbp]
+\centering \small
+\begin{tabular}{rrrrrr}
+\toprule
+\makecell[r]{Threshold\\$n$} & \makecell[r]{Canon\\authors} & \makecell[r]{Positive\\class ratio} & ROC-AUC & \makecell[r]{Average\\precision} & F1 \\
+\midrule
+20 & 35 & 0.156 & 0.698 $\pm$ 0.083 & 0.303 $\pm$ 0.125 & 0.354 $\pm$ 0.113 \\
+\textit{baseline} & & & 0.500 & 0.156 & 0.238 \\
+\bottomrule
+\end{tabular}
+\caption{Classification of canon status at the selected threshold (author mentioned by at least 20 proxies). Mean $\pm$ SD over 25 folds (5 repetitions of 5-fold author-grouped cross-validation). Baselines: chance (ROC-AUC), share of canonical texts (average precision), coin-flip classifier (F1).}
+\label{tab:rf-final}
+\end{table}
+
+\begin{table}[htbp]
+\centering \small
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.5cm}rrrr}
+\toprule
+Feature (group) & Mean & SD & Min & Max \\
+\midrule
+\textbf{Sentence length} (ZIX, Avg.\ sentence length, Avg.\ NDD, Avg.\ MDD) & 0.076 & 0.040 & -0.007 & 0.158 \\
+\textbf{Lexical diversity} (CTTR, Unigram entropy, Bigram entropy, Approximate entropy, Noun TTR, Verb TTR) & 0.028 & 0.016 & -0.019 & 0.056 \\
+\textbf{Readability} (Flesch Reading Ease, Wiener Sachtextformel A, Wiener Sachtextformel B, Wiener Sachtextformel C) & 0.028 & 0.020 & 0.000 & 0.076 \\
+Sentiment SD & 0.011 & 0.008 & -0.007 & 0.025 \\
+Function word ratio & 0.005 & 0.009 & -0.023 & 0.025 \\
+Active--passive ratio & 0.003 & 0.007 & -0.011 & 0.021 \\
+\textit{dass}-ratio & 0.001 & 0.005 & -0.012 & 0.007 \\
+Sentiment & -0.000 & 0.001 & -0.003 & 0.002 \\
+Start sentiment & -0.000 & 0.001 & -0.001 & 0.001 \\
+CEFR level & -0.000 & 0.002 & -0.005 & 0.003 \\
+\textbf{Sentiment ending} (End sentiment, End--mean difference) & -0.000 & 0.001 & -0.002 & 0.001 \\
+\textbf{Tense} (Past-tense ratio, Present-tense ratio) & -0.000 & 0.010 & -0.035 & 0.011 \\
+Avg.\ word length & -0.000 & 0.003 & -0.010 & 0.003 \\
+SD MDD & -0.001 & 0.005 & -0.016 & 0.008 \\
+Adj.--adv.\ ratio & -0.001 & 0.003 & -0.010 & 0.003 \\
+MTLD & -0.001 & 0.001 & -0.005 & 0.001 \\
+SD NDD & -0.002 & 0.003 & -0.008 & 0.002 \\
+\textbf{Nominal style} (Nominal style ratio, Nominal--verb ratio, Personal pronoun ratio) & -0.002 & 0.009 & -0.023 & 0.018 \\
+\bottomrule
+\end{tabular}
+\caption{Permutation importance at the selected threshold: drop in ROC-AUC when a feature, or a group of correlated features ($|\rho| \geq 0.7$), is shuffled; mean, SD, minimum and maximum over 25 cross-validation folds (5$\times$5).}
+\label{tab:rf-importance}
+\end{table}
+
+\begin{table}[htbp]
+\centering \small
+\begin{tabular}{llrrrr}
+\toprule
+Feature & Family & Mean & SD & Min & Max \\
+\midrule
+Avg.\ sentence length & Sentence length & 0.037 & 0.021 & -0.010 & 0.084 \\
+Sentiment SD &  & 0.010 & 0.007 & -0.006 & 0.024 \\
+Function word ratio &  & 0.005 & 0.009 & -0.022 & 0.026 \\
+Approximate entropy & Lexical diversity & 0.004 & 0.007 & -0.017 & 0.016 \\
+Flesch Reading Ease & Readability & 0.003 & 0.005 & -0.005 & 0.017 \\
+Wiener Sachtextformel C & Readability & 0.003 & 0.005 & -0.006 & 0.014 \\
+Active--passive ratio &  & 0.003 & 0.007 & -0.012 & 0.019 \\
+Unigram entropy & Lexical diversity & 0.002 & 0.004 & -0.010 & 0.008 \\
+Avg.\ MDD & Sentence length & 0.001 & 0.005 & -0.012 & 0.012 \\
+Avg.\ NDD & Sentence length & 0.001 & 0.004 & -0.007 & 0.010 \\
+CTTR & Lexical diversity & 0.001 & 0.003 & -0.006 & 0.007 \\
+Verb TTR & Lexical diversity & 0.001 & 0.005 & -0.014 & 0.006 \\
+\textit{dass}-ratio &  & 0.001 & 0.005 & -0.013 & 0.007 \\
+Personal pronoun ratio & Nominal style & 0.000 & 0.006 & -0.015 & 0.016 \\
+End sentiment & Sentiment ending & 0.000 & 0.000 & -0.001 & 0.001 \\
+Sentiment &  & 0.000 & 0.001 & -0.003 & 0.002 \\
+Start sentiment &  & -0.000 & 0.000 & -0.001 & 0.001 \\
+CEFR level &  & -0.000 & 0.002 & -0.005 & 0.003 \\
+End--mean difference & Sentiment ending & -0.000 & 0.000 & -0.002 & 0.001 \\
+Noun TTR & Lexical diversity & -0.000 & 0.003 & -0.006 & 0.004 \\
+Avg.\ word length &  & -0.000 & 0.003 & -0.011 & 0.003 \\
+SD MDD &  & -0.000 & 0.005 & -0.016 & 0.008 \\
+Present-tense ratio & Tense & -0.000 & 0.007 & -0.026 & 0.007 \\
+Bigram entropy & Lexical diversity & -0.000 & 0.003 & -0.005 & 0.005 \\
+Wiener Sachtextformel A & Readability & -0.001 & 0.003 & -0.011 & 0.005 \\
+ZIX & Sentence length & -0.001 & 0.006 & -0.018 & 0.015 \\
+Wiener Sachtextformel B & Readability & -0.001 & 0.004 & -0.012 & 0.005 \\
+Adj.--adv.\ ratio &  & -0.001 & 0.002 & -0.010 & 0.003 \\
+Past-tense ratio & Tense & -0.001 & 0.005 & -0.012 & 0.006 \\
+MTLD &  & -0.001 & 0.002 & -0.005 & 0.002 \\
+Nominal style ratio & Nominal style & -0.001 & 0.002 & -0.004 & 0.003 \\
+SD NDD &  & -0.002 & 0.002 & -0.007 & 0.002 \\
+Nominal--verb ratio & Nominal style & -0.003 & 0.003 & -0.007 & 0.001 \\
+\bottomrule
+\end{tabular}
+\caption{Permutation importance of single features at the selected threshold: drop in ROC-AUC when the feature alone is shuffled; mean, SD, minimum and maximum over 25 cross-validation folds (5$\times$5). Family: group of correlated features it belongs to (Table~\ref{tab:rf-importance}); features in a family can substitute for each other, so their single values are low.}
+\label{tab:rf-importance-single}
+\end{table}

@@ -1,0 +1,76 @@
+\begin{table}[ht]
+\centering
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Variable (family) & Metric & Group effect (canon vs.\ non-canon) & Year smooth (non-canon) & Difference smooth (canon $-$ non-canon) \\
+\midrule
+\textbf{flesch\_reading\_ease} (Gamma (log)) & Canon & $b = -0.060$; $p_{adj} = 0.014$ & edf $= 5.57$; $F = 13.71$; $p_{adj} < 0.001$ & edf $= 7.82$; $F = 2.90$; $p_{adj} = 0.040$ \\
+\midrule
+\textbf{wiener\_sachtext\_formel\_variants\_a} (Gamma (log)) & Canon & $b = 0.098$; $p_{adj} = 0.051$ & edf $= 6.01$; $F = 9.69$; $p_{adj} < 0.001$ & edf $= 6.00$; $F = 2.96$; $p_{adj} = 0.094$ \\
+\midrule
+\textbf{wiener\_sachtext\_formel\_variants\_b} (Gamma (log)) & Canon & $b = 0.094$; $p_{adj} = 0.037$ & edf $= 6.14$; $F = 9.95$; $p_{adj} < 0.001$ & edf $= 5.95$; $F = 3.00$; $p_{adj} = 0.089$ \\
+\midrule
+\textbf{wiener\_sachtext\_formel\_variants\_c} (Gamma (log)) & Canon & $b = 0.097$; $p_{adj} = 0.008$ & edf $= 6.39$; $F = 13.37$; $p_{adj} < 0.001$ & edf $= 5.63$; $F = 3.24$; $p_{adj} = 0.053$ \\
+\midrule
+\textbf{zix\_score} (gaussian (identity)) & Canon & $b = -0.511$; $p_{adj} = 0.524$ & edf $= 7.56$; $F = 18.31$; $p_{adj} < 0.001$ & edf $= 5.41$; $F = 3.82$; $p_{adj} = 0.014$ \\
+\midrule
+\textbf{MTLD} (Gamma (log)) & Canon & $b = 0.001$; $p_{adj} = 1.000$ & edf $= 7.01$; $F = 8.95$; $p_{adj} < 0.001$ & edf $= 1.00$; $F = 2.95$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{CTTR} (Gamma (log)) & Canon & $b = -0.053$; $p_{adj} = 1.000$ & edf $= 6.44$; $F = 10.14$; $p_{adj} < 0.001$ & edf $= 5.03$; $F = 1.77$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{average\_sentence\_length} (Gamma (log)) & Canon & $b = 0.155$; $p_{adj} < 0.001$ & edf $= 7.89$; $F = 32.27$; $p_{adj} < 0.001$ & edf $= 4.27$; $F = 4.64$; $p_{adj} = 0.008$ \\
+\midrule
+\textbf{average\_word\_length} (Gamma (log)) & Canon & $b = 0.003$; $p_{adj} = 1.000$ & edf $= 6.29$; $F = 2.44$; $p_{adj} = 0.077$ & edf $= 3.43$; $F = 0.53$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{unigram\_entropy\_normalized} (Beta regression (logit)) & Canon & $b = 0.065$; $p_{adj} = 1.000$ & edf $= 4.80$; $F = 15.50$; $p_{adj} < 0.001$ & edf $= 5.79$; $F = 1.51$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{bigram\_entropy\_normalized} (Beta regression (logit)) & Canon & $b = 0.143$; $p_{adj} = 0.428$ & edf $= 4.20$; $F = 14.29$; $p_{adj} < 0.001$ & edf $= 1.01$; $F = 1.34$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{sentiment\_avg} (gaussian (identity)) & Canon & $b = -0.017$; $p_{adj} = 1.000$ & edf $= 1.00$; $F = 5.68$; $p_{adj} = 0.120$ & edf $= 2.43$; $F = 1.04$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{sentiment\_std} (Gamma (log)) & Canon & $b = -0.047$; $p_{adj} = 0.001$ & edf $= 6.01$; $F = 4.05$; $p_{adj} = 0.002$ & edf $= 3.19$; $F = 1.23$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{start\_avg} (gaussian (identity)) & Canon & $b = -0.034$; $p_{adj} = 1.000$ & edf $= 1.00$; $F = 43.16$; $p_{adj} < 0.001$ & edf $= 1.00$; $F = 0.81$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{end\_avg} (gaussian (identity)) & Canon & $b = -0.026$; $p_{adj} = 1.000$ & edf $= 1.01$; $F = 35.32$; $p_{adj} < 0.001$ & edf $= 1.00$; $F = 1.04$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{end\_mean\_difference} (gaussian (identity)) & Canon & $b = -0.014$; $p_{adj} = 1.000$ & edf $= 5.80$; $F = 8.62$; $p_{adj} < 0.001$ & edf $= 1.00$; $F = 1.45$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{approximate\_entropy} (gaussian (identity)) & Canon & $b = -0.195$; $p_{adj} = 0.278$ & edf $= 4.95$; $F = 15.83$; $p_{adj} < 0.001$ & edf $= 7.05$; $F = 1.96$; $p_{adj} = 0.836$ \\
+\midrule
+\textbf{active\_passive\_ratio} (Tweedie (log)) & Canon & $b = -0.004$; $p_{adj} = 1.000$ & edf $= 1.00$; $F = 0.48$; $p_{adj} = 0.864$ & edf $= 4.52$; $F = 2.05$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{nominal\_style\_ratio} (Beta regression (logit)) & Canon & $b = 0.048$; $p_{adj} = 0.303$ & edf $= 1.02$; $F = 1.47$; $p_{adj} = 0.864$ & edf $= 3.79$; $F = 2.24$; $p_{adj} = 0.875$ \\
+\midrule
+\textbf{nominal\_verb\_ratio} (Beta regression (logit)) & Canon & $b = 0.051$; $p_{adj} = 1.000$ & edf $= 2.84$; $F = 2.09$; $p_{adj} = 0.364$ & edf $= 1.02$; $F = 0.59$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{noun\_ttr} (Beta regression (logit)) & Canon & $b = 0.199$; $p_{adj} = 0.352$ & edf $= 3.76$; $F = 4.06$; $p_{adj} = 0.013$ & edf $= 3.87$; $F = 1.39$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{verb\_ttr} (Beta regression (logit)) & Canon & $b = 0.205$; $p_{adj} = 0.564$ & edf $= 3.11$; $F = 11.79$; $p_{adj} < 0.001$ & edf $= 1.01$; $F = 0.89$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{personal\_pronoun\_ratio} (Beta regression (logit)) & Canon & $b = -0.014$; $p_{adj} = 1.000$ & edf $= 5.40$; $F = 2.31$; $p_{adj} = 0.191$ & edf $= 3.58$; $F = 0.62$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{function\_word\_ratio} (Beta regression (logit)) & Canon & $b = 0.031$; $p_{adj} = 0.687$ & edf $= 2.91$; $F = 8.40$; $p_{adj} < 0.001$ & edf $= 3.14$; $F = 0.86$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{past\_tense\_ratio} (Tweedie (log)) & Canon & $b = -0.052$; $p_{adj} = 1.000$ & edf $= 2.04$; $F = 1.21$; $p_{adj} = 0.864$ & edf $= 2.33$; $F = 1.02$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{present\_tense\_ratio} (Beta regression (logit)) & Canon & $b = 0.045$; $p_{adj} = 1.000$ & edf $= 1.88$; $F = 0.76$; $p_{adj} = 0.864$ & edf $= 1.02$; $F = 0.17$; $p_{adj} = 1.000$ \\
+\midrule
+\textbf{adjective\_adverb\_ratio} (Beta regression (logit)) & Canon & $b = 0.014$; $p_{adj} = 1.000$ & edf $= 3.99$; $F = 3.31$; $p_{adj} = 0.062$ & edf $= 11.17$; $F = 3.55$; $p_{adj} < 0.001$ \\
+\midrule
+\textbf{dass\_ratio} (Tweedie (log)) & Canon & $b = 0.147$; $p_{adj} = 0.343$ & edf $= 6.93$; $F = 12.19$; $p_{adj} < 0.001$ & edf $= 5.01$; $F = 5.64$; $p_{adj} < 0.001$ \\
+\midrule
+\textbf{avg\_ndd} (Gamma (log)) & Canon & $b = 0.034$; $p_{adj} = 0.100$ & edf $= 7.48$; $F = 25.88$; $p_{adj} < 0.001$ & edf $= 3.27$; $F = 2.92$; $p_{adj} = 0.410$ \\
+\midrule
+\textbf{std\_ndd} (Beta regression (logit)) & Canon & $b = 0.041$; $p_{adj} = 0.643$ & edf $= 7.16$; $F = 20.38$; $p_{adj} < 0.001$ & edf $= 4.38$; $F = 2.90$; $p_{adj} = 0.232$ \\
+\midrule
+\textbf{avg\_mdd} (Gamma (log)) & Canon & $b = 0.038$; $p_{adj} = 0.062$ & edf $= 7.73$; $F = 24.25$; $p_{adj} < 0.001$ & edf $= 3.86$; $F = 3.91$; $p_{adj} = 0.053$ \\
+\midrule
+\textbf{std\_mdd} (Gamma (log)) & Canon & $b = 0.034$; $p_{adj} = 0.524$ & edf $= 1.00$; $F = 14.45$; $p_{adj} = 0.002$ & edf $= 4.56$; $F = 1.77$; $p_{adj} = 1.000$ \\
+\bottomrule
+\end{tabular}}
+\caption{GAMM results for all variables and canon proxies. $p$-values are adjusted for multiple testing (holm) within each test type across all variables and proxies.}
+\label{tab:gamm_results}
+\end{table}

@@ -1,0 +1,612 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+Warning message:
+package 'dplyr' was built under R version 4.5.2 
+Loading required package: nlme
+
+Attaching package: 'nlme'
+
+The following object is masked from 'package:dplyr':
+
+    collapse
+
+This is mgcv 1.9-3. For overview type 'help("mgcv-package")'.
+Warning message:
+package 'gratia' was built under R version 4.5.2 
+Loading required package: plotfunctions
+
+Attaching package: 'plotfunctions'
+
+The following object is masked from 'package:ggplot2':
+
+    alpha
+
+Loaded package itsadug 2.5 (see 'help("itsadug")' ).
+
+Attaching package: 'itsadug'
+
+The following object is masked from 'package:gratia':
+
+    dispersion
+
+Warning messages:
+1: package 'itsadug' was built under R version 4.5.2 
+2: package 'plotfunctions' was built under R version 4.5.2 
+Loading required package: zoo
+
+Attaching package: 'zoo'
+
+The following objects are masked from 'package:base':
+
+    as.Date, as.Date.numeric
+
+
+Attaching package: 'MASS'
+
+The following object is masked from 'package:dplyr':
+
+    select
+
+corrplot 0.95 loaded
+==== flesch_reading_ease ====
+Family: Gamma (log)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                std.dev      lower      upper
+s(year_approx)               0.28863875 0.11138088 0.74799483
+s(year_approx):group_ordTRUE 0.94504585 0.38700375 2.30775968
+s(author_id)                 0.08913586 0.08229940 0.09654021
+scale                        0.10086470 0.09885168 0.10291873
+
+Rank: 4/4
+                                std.dev      lower      upper
+s(year_approx)               0.28863875 0.11138088 0.74799483
+s(year_approx):group_ordTRUE 0.94504585 0.38700375 2.30775968
+s(author_id)                 0.08913586 0.08229940 0.09654021
+scale                        0.10086470 0.09885168 0.10291873
+==== wiener_sachtext_formel_variants_a ====
+Family: Gamma (log)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                               std.dev     lower     upper
+s(year_approx)               0.5950430 0.2143211 1.6520829
+s(year_approx):group_ordTRUE 1.1312303 0.4142806 3.0889258
+s(author_id)                 0.1629974 0.1504549 0.1765854
+scale                        0.1891608 0.1853937 0.1930045
+
+Rank: 4/4
+                               std.dev     lower     upper
+s(year_approx)               0.5950430 0.2143211 1.6520829
+s(year_approx):group_ordTRUE 1.1312303 0.4142806 3.0889258
+s(author_id)                 0.1629974 0.1504549 0.1765854
+scale                        0.1891608 0.1853937 0.1930045
+==== wiener_sachtext_formel_variants_b ====
+Family: Gamma (log)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                               std.dev     lower     upper
+s(year_approx)               0.5766433 0.2186826 1.5205484
+s(year_approx):group_ordTRUE 1.0479512 0.3761239 2.9197866
+s(author_id)                 0.1524377 0.1407132 0.1651391
+scale                        0.1770849 0.1735586 0.1806828
+
+Rank: 4/4
+                               std.dev     lower     upper
+s(year_approx)               0.5766433 0.2186826 1.5205484
+s(year_approx):group_ordTRUE 1.0479512 0.3761239 2.9197866
+s(author_id)                 0.1524377 0.1407132 0.1651391
+scale                        0.1770849 0.1735586 0.1806828
+==== wiener_sachtext_formel_variants_c ====
+Family: Gamma (log)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                               std.dev     lower     upper
+s(year_approx)               0.5596435 0.2333203 1.3423646
+s(year_approx):group_ordTRUE 0.8779531 0.2830759 2.7229499
+s(author_id)                 0.1384655 0.1277567 0.1500720
+scale                        0.1617287 0.1585072 0.1650156
+
+Rank: 4/4
+                               std.dev     lower     upper
+s(year_approx)               0.5596435 0.2333203 1.3423646
+s(year_approx):group_ordTRUE 0.8779531 0.2830759 2.7229499
+s(author_id)                 0.1384655 0.1277567 0.1500720
+scale                        0.1617287 0.1585072 0.1650156
+==== zix_score ====
+Family: gaussian (identity)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                              std.dev    lower     upper
+s(year_approx)               6.265035 3.102003 12.653325
+s(year_approx):group_ordTRUE 7.040514 2.230422 22.223970
+s(author_id)                 1.214187 1.124709  1.310783
+scale                        1.343988 1.317277  1.371241
+
+Rank: 4/4
+                              std.dev    lower     upper
+s(year_approx)               6.265035 3.102003 12.653325
+s(year_approx):group_ordTRUE 7.040514 2.230422 22.223970
+s(author_id)                 1.214187 1.124709  1.310783
+scale                        1.343988 1.317277  1.371241
+==== MTLD ====
+Family: Gamma (log)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                 std.dev        lower        upper
+s(year_approx)               0.563804748 2.297576e-01 1.383527e+00
+s(year_approx):group_ordTRUE 0.002228094 8.321687e-67 5.965619e+60
+s(author_id)                 0.128081839 1.183523e-01 1.386112e-01
+scale                        0.150211229 1.472283e-01 1.532545e-01
+
+Rank: 4/4
+                                 std.dev        lower        upper
+s(year_approx)               0.563804748 2.297576e-01 1.383527e+00
+s(year_approx):group_ordTRUE 0.002228094 8.321687e-67 5.965619e+60
+s(author_id)                 0.128081839 1.183523e-01 1.386112e-01
+scale                        0.150211229 1.472283e-01 1.532545e-01
+==== CTTR ====
+Family: Gamma (log)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                               std.dev     lower     upper
+s(year_approx)               0.8271210 0.1565798 4.3692035
+s(year_approx):group_ordTRUE 1.0746377 0.2913265 3.9640958
+s(author_id)                 0.2408573 0.2250951 0.2577233
+scale                        0.2334847 0.2288786 0.2381835
+
+Rank: 4/4
+                               std.dev     lower     upper
+s(year_approx)               0.8271210 0.1565798 4.3692035
+s(year_approx):group_ordTRUE 1.0746377 0.2913265 3.9640958
+s(author_id)                 0.2408573 0.2250951 0.2577233
+scale                        0.2334847 0.2288786 0.2381835
+==== average_sentence_length ====
+Family: Gamma (log)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                               std.dev     lower     upper
+s(year_approx)               0.9797412 0.5046681 1.9020279
+s(year_approx):group_ordTRUE 0.7231707 0.2568365 2.0362208
+s(author_id)                 0.1901643 0.1764721 0.2049188
+scale                        0.1976394 0.1937116 0.2016469
+
+Rank: 4/4
+                               std.dev     lower     upper
+s(year_approx)               0.9797412 0.5046681 1.9020279
+s(year_approx):group_ordTRUE 0.7231707 0.2568365 2.0362208
+s(author_id)                 0.1901643 0.1764721 0.2049188
+scale                        0.1976394 0.1937116 0.2016469
+==== average_word_length ====
+Family: Gamma (log)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                std.dev       lower      upper
+s(year_approx)               0.11070554 0.025978665 0.47176083
+s(year_approx):group_ordTRUE 0.08612138 0.005366678 1.38202648
+s(author_id)                 0.03070735 0.028458493 0.03313391
+scale                        0.03416442 0.033483317 0.03485938
+
+Rank: 4/4
+                                std.dev       lower      upper
+s(year_approx)               0.11070554 0.025978665 0.47176083
+s(year_approx):group_ordTRUE 0.08612138 0.005366678 1.38202648
+s(author_id)                 0.03070735 0.028458493 0.03313391
+scale                        0.03416442 0.033483317 0.03485938
+==== unigram_entropy_normalized ====
+Family: Beta regression (logit)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                               std.dev     lower     upper
+s(year_approx)               0.4028530 0.1269548 1.2783326
+s(year_approx):group_ordTRUE 1.0091355 0.2790071 3.6499227
+s(author_id)                 0.1981822 0.1854114 0.2118325
+
+Rank: 3/3
+                               std.dev     lower     upper
+s(year_approx)               0.4028530 0.1269548 1.2783326
+s(year_approx):group_ordTRUE 1.0091355 0.2790071 3.6499227
+s(author_id)                 0.1981822 0.1854114 0.2118325
+==== bigram_entropy_normalized ====
+Family: Beta regression (logit)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                std.dev        lower        upper
+s(year_approx)               0.50088757 1.031144e-01 2.433107e+00
+s(year_approx):group_ordTRUE 0.02915879 4.906609e-11 1.732837e+07
+s(author_id)                 0.33368967 3.117719e-01 3.571483e-01
+
+Rank: 3/3
+                                std.dev        lower        upper
+s(year_approx)               0.50088757 1.031144e-01 2.433107e+00
+s(year_approx):group_ordTRUE 0.02915879 4.906609e-11 1.732837e+07
+s(author_id)                 0.33368967 3.117719e-01 3.571483e-01
+==== sentiment_avg ====
+Family: gaussian (identity)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                 std.dev        lower        upper
+s(year_approx)               0.001007461 9.633198e-83 1.053625e+76
+s(year_approx):group_ordTRUE 0.256315429 4.792905e-02 1.370726e+00
+s(author_id)                 0.122799796 1.123043e-01 1.342761e-01
+scale                        0.210224302 2.061122e-01 2.144184e-01
+
+Rank: 4/4
+                                 std.dev        lower        upper
+s(year_approx)               0.001007461 9.633198e-83 1.053625e+76
+s(year_approx):group_ordTRUE 0.256315429 4.792905e-02 1.370726e+00
+s(author_id)                 0.122799796 1.123043e-01 1.342761e-01
+scale                        0.210224302 2.061122e-01 2.144184e-01
+==== sentiment_std ====
+Family: Gamma (log)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                std.dev      lower      upper
+s(year_approx)               0.27273193 0.12586848 0.59095577
+s(year_approx):group_ordTRUE 0.20508721 0.02474600 1.69969942
+s(author_id)                 0.05579592 0.05093491 0.06112084
+scale                        0.09753222 0.09562238 0.09948021
+
+Rank: 4/4
+                                std.dev      lower      upper
+s(year_approx)               0.27273193 0.12586848 0.59095577
+s(year_approx):group_ordTRUE 0.20508721 0.02474600 1.69969942
+s(author_id)                 0.05579592 0.05093491 0.06112084
+scale                        0.09753222 0.09562238 0.09948021
+==== start_avg ====
+Family: gaussian (identity)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                 std.dev        lower        upper
+s(year_approx)               0.001291698 2.982772e-52 5.593737e+45
+s(year_approx):group_ordTRUE 0.003352921 5.277466e-69 2.130204e+63
+s(author_id)                 0.113174548 9.806418e-02 1.306132e-01
+scale                        0.403370307 3.956116e-01 4.112811e-01
+
+Rank: 4/4
+                                 std.dev        lower        upper
+s(year_approx)               0.001291698 2.982772e-52 5.593737e+45
+s(year_approx):group_ordTRUE 0.003352921 5.277466e-69 2.130204e+63
+s(author_id)                 0.113174548 9.806418e-02 1.306132e-01
+scale                        0.403370307 3.956116e-01 4.112811e-01
+==== end_avg ====
+Family: gaussian (identity)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                 std.dev        lower        upper
+s(year_approx)               0.011708654 5.179928e-63 2.646612e+58
+s(year_approx):group_ordTRUE 0.001743624 2.157522e-94 1.409129e+88
+s(author_id)                 0.146496900 1.297039e-01 1.654641e-01
+scale                        0.431831532 4.235037e-01 4.403232e-01
+
+Rank: 4/4
+                                 std.dev        lower        upper
+s(year_approx)               0.011708654 5.179928e-63 2.646612e+58
+s(year_approx):group_ordTRUE 0.001743624 2.157522e-94 1.409129e+88
+s(author_id)                 0.146496900 1.297039e-01 1.654641e-01
+scale                        0.431831532 4.235037e-01 4.403232e-01
+==== end_mean_difference ====
+Family: gaussian (identity)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                 std.dev        lower        upper
+s(year_approx)               0.850568187 1.694791e-01 4.268764e+00
+s(year_approx):group_ordTRUE 0.003496089 1.323331e-52 9.236265e+46
+s(author_id)                 0.083580244 7.011555e-02 9.963065e-02
+scale                        0.389141367 3.817086e-01 3.967189e-01
+
+Rank: 4/4
+                                 std.dev        lower        upper
+s(year_approx)               0.850568187 1.694791e-01 4.268764e+00
+s(year_approx):group_ordTRUE 0.003496089 1.323331e-52 9.236265e+46
+s(author_id)                 0.083580244 7.011555e-02 9.963065e-02
+scale                        0.389141367 3.817086e-01 3.967189e-01
+==== approximate_entropy ====
+Family: gaussian (identity)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                               std.dev     lower     upper
+s(year_approx)               0.9298822 0.3284348 2.6327323
+s(year_approx):group_ordTRUE 3.0321011 1.1007976 8.3517962
+s(author_id)                 0.4108103 0.3843876 0.4390493
+scale                        0.3890335 0.3813582 0.3968633
+
+Rank: 4/4
+                               std.dev     lower     upper
+s(year_approx)               0.9298822 0.3284348 2.6327323
+s(year_approx):group_ordTRUE 3.0321011 1.1007976 8.3517962
+s(author_id)                 0.4108103 0.3843876 0.4390493
+scale                        0.3890335 0.3813582 0.3968633
+==== active_passive_ratio ====
+Family: Tweedie (log)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                 std.dev        lower        upper
+s(year_approx)               0.004151035 7.579536e-65 2.273370e+59
+s(year_approx):group_ordTRUE 1.932190666 7.229053e-01 5.164385e+00
+s(author_id)                 0.365011285 3.344976e-01 3.983085e-01
+
+Rank: 3/3
+                                 std.dev        lower        upper
+s(year_approx)               0.004151035 7.579536e-65 2.273370e+59
+s(year_approx):group_ordTRUE 1.932190666 7.229053e-01 5.164385e+00
+s(author_id)                 0.365011285 3.344976e-01 3.983085e-01
+==== nominal_style_ratio ====
+Family: Beta regression (logit)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                 std.dev        lower        upper
+s(year_approx)               0.006490841 2.302865e-10 1.829505e+05
+s(year_approx):group_ordTRUE 0.279063666 5.131745e-02 1.517545e+00
+s(author_id)                 0.102355856 9.506516e-02 1.102057e-01
+
+Rank: 3/3
+                                 std.dev        lower        upper
+s(year_approx)               0.006490841 2.302865e-10 1.829505e+05
+s(year_approx):group_ordTRUE 0.279063666 5.131745e-02 1.517545e+00
+s(author_id)                 0.102355856 9.506516e-02 1.102057e-01
+==== nominal_verb_ratio ====
+Family: Beta regression (logit)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                std.dev        lower        upper
+s(year_approx)               0.13057356 1.368458e-02 1.245888e+00
+s(year_approx):group_ordTRUE 0.01837042 1.047092e-08 3.222948e+04
+s(author_id)                 0.15130559 1.406806e-01 1.627331e-01
+
+Rank: 3/3
+                                std.dev        lower        upper
+s(year_approx)               0.13057356 1.368458e-02 1.245888e+00
+s(year_approx):group_ordTRUE 0.01837042 1.047092e-08 3.222948e+04
+s(author_id)                 0.15130559 1.406806e-01 1.627331e-01
+==== noun_ttr ====
+Family: Beta regression (logit)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                               std.dev     lower    upper
+s(year_approx)               0.6503262 0.1315759 3.214297
+s(year_approx):group_ordTRUE 1.3022896 0.2211143 7.670052
+s(author_id)                 0.4422054 0.4126827 0.473840
+
+Rank: 3/3
+                               std.dev     lower    upper
+s(year_approx)               0.6503262 0.1315759 3.214297
+s(year_approx):group_ordTRUE 1.3022896 0.2211143 7.670052
+s(author_id)                 0.4422054 0.4126827 0.473840
+==== verb_ttr ====
+Family: Beta regression (logit)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                std.dev        lower        upper
+s(year_approx)               0.52098526 1.483110e-01 1.830111e+00
+s(year_approx):group_ordTRUE 0.03634141 1.220023e-13 1.082519e+10
+s(author_id)                 0.51707584 4.831445e-01 5.533901e-01
+
+Rank: 3/3
+                                std.dev        lower        upper
+s(year_approx)               0.52098526 1.483110e-01 1.830111e+00
+s(year_approx):group_ordTRUE 0.03634141 1.220023e-13 1.082519e+10
+s(author_id)                 0.51707584 4.831445e-01 5.533901e-01
+==== personal_pronoun_ratio ====
+Family: Beta regression (logit)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                               std.dev      lower    upper
+s(year_approx)               0.4887826 0.15164602 1.575435
+s(year_approx):group_ordTRUE 0.5112585 0.07485357 3.491954
+s(author_id)                 0.1769425 0.16383899 0.191094
+
+Rank: 3/3
+                               std.dev      lower    upper
+s(year_approx)               0.4887826 0.15164602 1.575435
+s(year_approx):group_ordTRUE 0.5112585 0.07485357 3.491954
+s(author_id)                 0.1769425 0.16383899 0.191094
+==== function_word_ratio ====
+Family: Beta regression (logit)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                std.dev      lower      upper
+s(year_approx)               0.08315832 0.02043748 0.33836400
+s(year_approx):group_ordTRUE 0.18216686 0.02168670 1.53018956
+s(author_id)                 0.08306720 0.07653776 0.09015366
+
+Rank: 3/3
+                                std.dev      lower      upper
+s(year_approx)               0.08315832 0.02043748 0.33836400
+s(year_approx):group_ordTRUE 0.18216686 0.02168670 1.53018956
+s(author_id)                 0.08306720 0.07653776 0.09015366
+==== past_tense_ratio ====
+Family: Tweedie (log)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                               std.dev       lower     upper
+s(year_approx)               0.1400210 0.009496735 2.0644870
+s(year_approx):group_ordTRUE 0.3748883 0.082927612 1.6947464
+s(author_id)                 0.1715435 0.155579971 0.1891449
+
+Rank: 3/3
+                               std.dev       lower     upper
+s(year_approx)               0.1400210 0.009496735 2.0644870
+s(year_approx):group_ordTRUE 0.3748883 0.082927612 1.6947464
+s(author_id)                 0.1715435 0.155579971 0.1891449
+==== present_tense_ratio ====
+Family: Beta regression (logit)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                std.dev        lower        upper
+s(year_approx)               0.19527657 2.339572e-02 1.629911e+00
+s(year_approx):group_ordTRUE 0.05022736 3.077218e-13 8.198275e+09
+s(author_id)                 0.30968814 2.834831e-01 3.383155e-01
+
+Rank: 3/3
+                                std.dev        lower        upper
+s(year_approx)               0.19527657 2.339572e-02 1.629911e+00
+s(year_approx):group_ordTRUE 0.05022736 3.077218e-13 8.198275e+09
+s(author_id)                 0.30968814 2.834831e-01 3.383155e-01
+==== adjective_adverb_ratio ====
+Family: Beta regression (logit)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                               std.dev      lower     upper
+s(year_approx)               0.1861008 0.04316065 0.8024325
+s(year_approx):group_ordTRUE 1.9741237 1.07178593 3.6361408
+s(author_id)                 0.1110924 0.10338298 0.1193768
+
+Rank: 3/3
+                               std.dev      lower     upper
+s(year_approx)               0.1861008 0.04316065 0.8024325
+s(year_approx):group_ordTRUE 1.9741237 1.07178593 3.6361408
+s(author_id)                 0.1110924 0.10338298 0.1193768
+==== dass_ratio ====
+Family: Tweedie (log)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                               std.dev     lower     upper
+s(year_approx)               1.4217675 0.6059793 3.3357947
+s(year_approx):group_ordTRUE 1.5557248 0.6336624 3.8195092
+s(author_id)                 0.3162551 0.2926171 0.3418026
+
+Rank: 3/3
+                               std.dev     lower     upper
+s(year_approx)               1.4217675 0.6059793 3.3357947
+s(year_approx):group_ordTRUE 1.5557248 0.6336624 3.8195092
+s(author_id)                 0.3162551 0.2926171 0.3418026
+==== avg_ndd ====
+Family: Gamma (log)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                std.dev      lower      upper
+s(year_approx)               0.32047975 0.16896272 0.60786942
+s(year_approx):group_ordTRUE 0.17493456 0.06267314 0.48828098
+s(author_id)                 0.06095547 0.05632854 0.06596247
+scale                        0.07376199 0.07230166 0.07525183
+
+Rank: 4/4
+                                std.dev      lower      upper
+s(year_approx)               0.32047975 0.16896272 0.60786942
+s(year_approx):group_ordTRUE 0.17493456 0.06267314 0.48828098
+s(author_id)                 0.06095547 0.05632854 0.06596247
+scale                        0.07376199 0.07230166 0.07525183
+==== std_ndd ====
+Family: Beta regression (logit)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                               std.dev      lower    upper
+s(year_approx)               0.6192072 0.32769733 1.170036
+s(year_approx):group_ordTRUE 0.5619493 0.19679797 1.604625
+s(author_id)                 0.0987998 0.09034072 0.108051
+
+Rank: 3/3
+                               std.dev      lower    upper
+s(year_approx)               0.6192072 0.32769733 1.170036
+s(year_approx):group_ordTRUE 0.5619493 0.19679797 1.604625
+s(author_id)                 0.0987998 0.09034072 0.108051
+==== avg_mdd ====
+Family: Gamma (log)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                std.dev      lower      upper
+s(year_approx)               0.34397019 0.15815165 0.74811418
+s(year_approx):group_ordTRUE 0.22743514 0.07018114 0.73704618
+s(author_id)                 0.06593531 0.06102719 0.07123816
+scale                        0.07314029 0.07168570 0.07462439
+
+Rank: 4/4
+                                std.dev      lower      upper
+s(year_approx)               0.34397019 0.15815165 0.74811418
+s(year_approx):group_ordTRUE 0.22743514 0.07018114 0.73704618
+s(author_id)                 0.06593531 0.06102719 0.07123816
+scale                        0.07314029 0.07168570 0.07462439
+==== std_mdd ====
+Family: Gamma (log)
+[1] "check if author-year-effect is around zero"
+
+Standard deviations and 0.95 confidence intervals:
+
+                                  std.dev         lower        upper
+s(year_approx)               0.0003332119 3.801504e-102 2.920691e+94
+s(year_approx):group_ordTRUE 0.4216450279  1.263925e-01 1.406607e+00
+s(author_id)                 0.0791551344  7.280826e-02 8.605528e-02
+scale                        0.1226182585  1.202156e-01 1.250689e-01
+
+Rank: 4/4
+                                  std.dev         lower        upper
+s(year_approx)               0.0003332119 3.801504e-102 2.920691e+94
+s(year_approx):group_ordTRUE 0.4216450279  1.263925e-01 1.406607e+00
+s(author_id)                 0.0791551344  7.280826e-02 8.605528e-02
+scale                        0.1226182585  1.202156e-01 1.250689e-01
+Warning messages:
+1: In estimate.theta(theta, family, y, mu, scale = scale1, wt = G$w,  :
+  step failure in theta estimation
+2: In estimate.theta(theta, family, y, mu, scale = scale1, wt = G$w,  :
+  step failure in theta estimation

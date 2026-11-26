@@ -177,13 +177,18 @@ COUNT_PROXIES = ([c for c in READINGLISTS if c not in DUPLICATE_LISTS] + [MERGED
                  + REGISTRIES + ["auth_reclam_current"])
 
 
+WIKI_BINARIES = ["wiki_cross_binary", "wiki_wordcount_binary"]
+
+
 def compute_proxy_count(df):
-    """Adds `n_proxies`: how many proxies list the author (0/1 proxies + Wikipedia as one 0/1 item).
-    Wikipedia counts 1 if the author's cross mentions are >= the mean over AUTHORS (not texts,
-    so prolific authors do not raise the bar)."""
+    """Adds `n_proxies`: how many proxies list the author (0/1 proxies + two Wikipedia 0/1 items).
+    Each Wikipedia measure (cross mentions, article word count) counts 1 if the author is >= its
+    mean over AUTHORS (not texts, so prolific authors do not raise the bar)."""
     df = df.copy()
     df[MERGED_LIST] = df[DUPLICATE_LISTS].fillna(0).max(axis=1)
-    author_mean = df.drop_duplicates("gnd")["wikipedia_cross_mentions_de"].mean()
-    df["wiki_binary"] = (df["wikipedia_cross_mentions_de"] >= author_mean).astype(int)
-    df["n_proxies"] = df[COUNT_PROXIES + ["wiki_binary"]].fillna(0).sum(axis=1)
+    authors = df.drop_duplicates("gnd")
+    for col, out in [("wikipedia_cross_mentions_de", "wiki_cross_binary"),
+                     ("wikipedia_word_count_wikipedia_de", "wiki_wordcount_binary")]:
+        df[out] = (df[col] >= authors[col].mean()).astype(int)
+    df["n_proxies"] = df[COUNT_PROXIES + WIKI_BINARIES].fillna(0).sum(axis=1)
     return df

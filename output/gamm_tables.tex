@@ -1,0 +1,65 @@
+\begin{table}[htbp]
+\centering \small
+\begin{tabular}{lrrrl}
+\toprule
+Feature & \makecell[r]{Canon vs.\\non-canon} & \makecell[r]{Year smooth\\(edf)} & \makecell[r]{Difference\\smooth (edf)} & \makecell[l]{Lag [95\% CI]\\(years)} \\
+\midrule
+\multicolumn{5}{l}{\textit{Sentence length}} \\
+\quad Avg.\ sentence length & +16.8\%*** & 7.9*** & 4.3** & +2 [-3, 35] \\
+\quad Avg.\ MDD & +3.9\% & 7.7*** & 3.9 &  \\
+\quad Avg.\ NDD & +3.4\% & 7.5*** & 3.3 &  \\
+\quad ZIX & -0.511$^{a}$ & 7.6*** & 5.4* & -2 [-11, 9] \\
+\multicolumn{5}{l}{\textit{Lexical diversity}} \\
+\quad CTTR & -5.2\% & 6.4*** & 5.0 &  \\
+\quad Approximate entropy & -0.195$^{a}$ & 5.0*** & 7.0 &  \\
+\quad Bigram entropy & +15.3\%$^{o}$ & 4.2*** & 1.0 &  \\
+\quad Noun TTR & +22.0\%$^{o}$ & 3.8* & 3.9 &  \\
+\quad Unigram entropy & +6.7\%$^{o}$ & 4.8*** & 5.8 &  \\
+\quad Verb TTR & +22.8\%$^{o}$ & 3.1*** & 1.0 &  \\
+\multicolumn{5}{l}{\textit{Readability}} \\
+\quad Flesch Reading Ease & -5.8\%* & 5.6*** & 7.8* & +0 [-19, 34] \\
+\quad Wiener Sachtextformel A & +10.2\% & 6.0*** & 6.0 &  \\
+\quad Wiener Sachtextformel B & +9.9\%* & 6.1*** & 5.9 &  \\
+\quad Wiener Sachtextformel C & +10.2\%** & 6.4*** & 5.6 &  \\
+Sentiment SD & -4.6\%** & 6.0** & 3.2 &  \\
+Function word ratio & +3.2\%$^{o}$ & 2.9*** & 3.1 &  \\
+Active--passive ratio & -0.4\% & 1.0 & 4.5 &  \\
+\textit{dass}-ratio & +15.9\% & 6.9*** & 5.0*** & +5 [-5, 40] \\
+Sentiment & -0.017$^{a}$ & 1.0 & 2.4 &  \\
+Start sentiment & -0.034$^{a}$ & 1.0*** & 1.0 &  \\
+\multicolumn{5}{l}{\textit{Sentiment ending}} \\
+\quad End sentiment & -0.026$^{a}$ & 1.0*** & 1.0 &  \\
+\quad End--mean difference & -0.014$^{a}$ & 5.8*** & 1.0 &  \\
+\multicolumn{5}{l}{\textit{Tense}} \\
+\quad Past-tense ratio & -5.0\% & 2.0 & 2.3 &  \\
+\quad Present-tense ratio & +4.6\%$^{o}$ & 1.9 & 1.0 &  \\
+Avg.\ word length & +0.3\% & 6.3 & 3.4 &  \\
+SD MDD & +3.5\% & 1.0** & 4.6 &  \\
+Adj.--adv.\ ratio & +1.4\%$^{o}$ & 4.0 & 11.2*** &  \\
+MTLD & +0.1\% & 7.0*** & 1.0 &  \\
+SD NDD & +4.2\%$^{o}$ & 7.2*** & 4.4 &  \\
+\multicolumn{5}{l}{\textit{Nominal style}} \\
+\quad Nominal style ratio & +4.9\%$^{o}$ & 1.0 & 3.8 &  \\
+\quad Nominal--verb ratio & +5.2\%$^{o}$ & 2.8 & 1.0 &  \\
+\quad Personal pronoun ratio & -1.3\%$^{o}$ & 5.4 & 3.6 &  \\
+\bottomrule
+\end{tabular}
+\caption{GAMM results per feature, grouped by feature family (ordered by family importance in the classifier). \textbf{Canon vs.\ non-canon}: average difference of canonical texts; \% for log-link models, $^{o}$change in odds for Beta (logit) models, $^{a}$absolute difference for Gaussian models. \textbf{Year smooth}: trajectory of non-canonical texts. \textbf{Difference smooth}: deviation of the canonical trajectory. \textbf{Lag}: years by which non-canonical texts follow canonical ones (positive = canon leads), estimated where both smooths are significant. Holm-adjusted: * $p<.05$, ** $p<.01$, *** $p<.001$.}
+\label{tab:gamm_summary}
+\end{table}
+
+\begin{table}[htbp]
+\centering \small
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.2cm}}
+\toprule
+ & \makecell[l]{Canon\\leads} & \makecell[l]{Canon\\follows} & \makecell[l]{Trajectories\\differ, no lead} & \makecell[l]{Stable gap\\(parallel)} & \makecell[l]{No canon\\difference} \\
+\midrule
+Distinctive & -- & -- & Avg.\ sentence length, ZIX, Flesch Reading Ease & Wiener Sachtextformel B, Wiener Sachtextformel C, Sentiment SD & Avg.\ MDD, Avg.\ NDD, CTTR, Approximate entropy, Bigram entropy, Noun TTR, Unigram entropy, Verb TTR, Wiener Sachtextformel A \\
+\addlinespace
+Not distinctive & -- & -- & \textit{dass}-ratio & -- & Function word ratio, Active--passive ratio, Sentiment, Start sentiment, End sentiment, End--mean difference, Past-tense ratio, Present-tense ratio, Avg.\ word length, SD MDD, MTLD, SD NDD, Nominal style ratio, Nominal--verb ratio, Personal pronoun ratio \\
+\bottomrule
+\end{tabular}
+\caption{Features by distinctiveness and diachronic pattern. \textbf{Distinctive}: the feature's family has a permutation importance clearly above zero in the classifier (mean $-$ 1 SD $>$ 0). \textbf{Canon leads/follows}: canonical and non-canonical trajectories differ and the lag test locates the canon before/after non-canonical texts (95\% CI excluding 0). \textbf{Trajectories differ, no lead}: different trajectories, but no consistent lag. \textbf{Stable gap}: level difference with parallel trajectories. H2 (canon as trendsetter) predicts the first column.}
+\label{tab:feature_types}
+\end{table}
+% not in matrix: adjective_adverb_ratio (canon deviates, non-canon flat)

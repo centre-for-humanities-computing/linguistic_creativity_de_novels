@@ -1,0 +1,34 @@
+group,feature
+end_avg (+1),end_avg
+end_avg (+1),end_mean_difference
+past_tense_ratio (+1),past_tense_ratio
+past_tense_ratio (+1),present_tense_ratio
+sentiment_avg,sentiment_avg
+start_avg,start_avg
+unigram_entropy_normalized (+5),CTTR
+unigram_entropy_normalized (+5),unigram_entropy_normalized
+unigram_entropy_normalized (+5),bigram_entropy_normalized
+unigram_entropy_normalized (+5),approximate_entropy
+unigram_entropy_normalized (+5),noun_ttr
+unigram_entropy_normalized (+5),verb_ttr
+average_sentence_length (+3),zix_score
+average_sentence_length (+3),average_sentence_length
+average_sentence_length (+3),avg_ndd
+average_sentence_length (+3),avg_mdd
+std_ndd,std_ndd
+dass_ratio,dass_ratio
+wiener_sachtext_formel_variants_b (+3),flesch_reading_ease
+wiener_sachtext_formel_variants_b (+3),wiener_sachtext_formel_variants_a
+wiener_sachtext_formel_variants_b (+3),wiener_sachtext_formel_variants_b
+wiener_sachtext_formel_variants_b (+3),wiener_sachtext_formel_variants_c
+average_word_length,average_word_length
+MTLD,MTLD
+nominal_verb_ratio (+2),nominal_style_ratio
+nominal_verb_ratio (+2),nominal_verb_ratio
+nominal_verb_ratio (+2),personal_pronoun_ratio
+std_mdd,std_mdd
+active_passive_ratio,active_passive_ratio
+function_word_ratio,function_word_ratio
+adjective_adverb_ratio,adjective_adverb_ratio
+sentiment_std,sentiment_std
+cefr,cefr
