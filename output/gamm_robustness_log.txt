@@ -1,0 +1,13 @@
+Warning message:
+package 'dplyr' was built under R version 4.5.2 
+threshold 10: 1415 canonical texts (26.1%), 61 canonical authors
+flesch_reading_ease
+wiener_sachtext_formel_variants_a
+wiener_sachtext_formel_variants_b
+wiener_sachtext_formel_variants_c
+zix_score
+MTLD
+CTTR
+average_sentence_length
+average_word_length
+unigram_entropy_normalized

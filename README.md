@@ -11,7 +11,10 @@ Run everything from this folder; outputs go to `output/`, figures to `figs/`.
 | 4 | `feature_correlations.py` | Feature correlation heatmap |
 | 5 | `gamm_analyses.ipynb` (R) | GAMM per feature: canon vs. non-canon trajectories over time |
 | 6 | `lag_analysis.R` | First-mover test: lag between canon and non-canon slopes, on the saved GAMMs |
-| 7 | `gamm_tables.py` | GAMM summary table and the pattern matrix (distinctive x diachronic pattern) |
+| 7 | `gap_analysis.R` | Canon − non-canon gap at fixed years (95% intervals), on the saved GAMMs |
+| 8 | `gamm_tables.py` | GAMM summary table, pattern matrices (distinctive × diachronic pattern) and gap table |
+| 9 | `novelty.py` | Per-text novelty, transience and resonance (stylistic distance to the previous / next 20 years) |
+| 10 | `novelty_gamm.R` | GAMMs: canon vs. non-canon in novelty, transience, resonance |
 
 Shared code: `combined_canons.py` (proxy lists, proxy count), `feature_labels.py` (readable names).
 

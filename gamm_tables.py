@@ -89,31 +89,38 @@ print(d[["variable", "fam_plain", "distinctive", "p_group_adj", "p_diff_adj", "l
       .to_string(index=False))
 
 # %%
-# Table 1: compact GAMM summary, grouped by family
-rows, last_fam = [], None
-for _, r in d.iterrows():
-    if r["fam_plain"] != last_fam and len(members[r["group_key"]]) > 1:
-        rows.append(f"\\multicolumn{{5}}{{l}}{{\\textit{{{r['fam_plain']}}}}} \\\\")
-    last_fam = r["fam_plain"]
-    indent = "\\quad " if len(members[r["group_key"]]) > 1 else ""
-    lag = (f"{int(r['lag']):+d} [{int(r['lag_lo'])}, {int(r['lag_hi'])}]"
-           if r["p_diff_adj"] < ALPHA and r["p_year_adj"] < ALPHA else "")
-    rows.append(
-        f"{indent}{lab(r['variable'])} & {diff_text(r)}{stars(r['p_group_adj'])} & "
-        f"{r['edf_year']:.1f}{stars(r['p_year_adj'])} & {r['edf_diff']:.1f}{stars(r['p_diff_adj'])} & {lag} \\\\"
-    )
+# Table 1: GAMM summary -- does the canon differ in level and/or trajectory? All features,
+# distinctive (classifier) block above the non-distinctive block, families as subheadings.
+rows = []
+for flag, name in [(True, "Distinctive"), (False, "Non-distinctive")]:
+    sub = d[d["distinctive"] == flag]
+    rows.append(f"\\multicolumn{{4}}{{l}}{{\\textbf{{{name}}}}} \\\\")
+    last_fam = None
+    for _, r in sub.iterrows():
+        multi = len(members[r["group_key"]]) > 1
+        if multi and r["fam_plain"] != last_fam:
+            rows.append(f"\\multicolumn{{4}}{{l}}{{\\quad\\textit{{{r['fam_plain']}}}}} \\\\")
+        last_fam = r["fam_plain"]
+        indent = "\\qquad " if multi else "\\quad "
+        rows.append(
+            f"{indent}{lab(r['variable'])} & {diff_text(r)}{stars(r['p_group_adj'])} & "
+            f"{r['edf_diff']:.1f}{stars(r['p_diff_adj'])} & {r['edf_year']:.1f}{stars(r['p_year_adj'])} \\\\"
+        )
+    rows.append("\\midrule")
+rows[-1] = "\\bottomrule"
 summary = (
-    "\\begin{table}[htbp]\n\\centering \\small\n\\begin{tabular}{lrrrl}\n\\toprule\n"
-    "Feature & \\makecell[r]{Canon vs.\\\\non-canon} & \\makecell[r]{Year smooth\\\\(edf)} & "
-    "\\makecell[r]{Difference\\\\smooth (edf)} & \\makecell[l]{Lag [95\\% CI]\\\\(years)} \\\\\n\\midrule\n"
+    "\\begin{table}[htbp]\n\\centering \\small\n\\renewcommand{\\arraystretch}{1.1}\n"
+    "\\begin{tabular}{lrrr}\n\\toprule\n"
+    "Feature & \\makecell[r]{Level\\\\(canon vs.\\ non-canon)} & \\makecell[r]{Trajectory\\\\(difference smooth, edf)} & "
+    "\\makecell[r]{Year smooth\\\\(non-canon, edf)} \\\\\n\\midrule\n"
     + "\n".join(rows)
-    + "\n\\bottomrule\n\\end{tabular}\n"
-    "\\caption{GAMM results per feature, grouped by feature family (ordered by family importance in the "
-    "classifier). \\textbf{Canon vs.\\ non-canon}: average difference of canonical texts; \\% for log-link "
-    "models, $^{o}$change in odds for Beta (logit) models, $^{a}$absolute difference for Gaussian models. "
-    "\\textbf{Year smooth}: trajectory of non-canonical texts. \\textbf{Difference smooth}: deviation of the "
-    "canonical trajectory. \\textbf{Lag}: years by which non-canonical texts follow canonical ones "
-    "(positive = canon leads), estimated where both smooths are significant. Holm-adjusted: * $p<.05$, "
+    + "\n\\end{tabular}\n"
+    "\\caption{Does the canon differ from non-canonical texts? GAMM per feature (canon: author mentioned by at "
+    "least 20 proxies). \\textbf{Level}: average difference of canonical texts; \\% for log-link models, "
+    "$^{o}$change in odds for Beta (logit) models, $^{a}$absolute difference for Gaussian models. "
+    "\\textbf{Trajectory}: deviation of the canonical from the non-canonical trajectory over time (edf: its "
+    "complexity). \\textbf{Year smooth}: change of non-canonical texts over time. \\textbf{Distinctive}: feature "
+    "family with a permutation importance clearly above zero in the classifier. Holm-adjusted: * $p<.05$, "
     "** $p<.01$, *** $p<.001$.}\n\\label{tab:gamm_summary}\n\\end{table}"
 )
 
@@ -157,3 +164,149 @@ if len(other):
 
 print(summary + "\n\n" + matrix)
 PATH_OUT_TEX.write_text(summary + "\n\n" + matrix)
+
+# %% [markdown]
+# ## Direction matrix (who moves toward whom), per period
+# gap_analysis.R gives both curves and the canon - non-canon gap at fixed years, and each curve's
+# change between consecutive years (95% intervals). Per period and group:
+#   moves  = its change interval excludes 0
+#   toward = it moves in the direction of the other group's level (sign of the gap at the start)
+# Only for features whose trajectories differ (difference smooth significant): only there does
+# the gap change over time. Level difference only -> "stable gap"; neither -> "no difference".
+# Period labels:
+#   N->C   non-canon moves toward canon (canon does not move away)
+#   C->N   canon moves toward non-canon (non-canon does not move away)
+#   both   both move toward each other
+#   shared one moves toward, the other away: a shared trend, the gap barely changes
+#   apart  a group moves away (gap opens), nobody moves toward
+#   -      no clear movement, or no gap to close (gap interval includes 0 at the start)
+
+# %%
+gaps = pd.read_csv(OUTPUT_DIR / "gamm_gaps.csv").sort_values(["variable", "year"])
+gaps["sig"] = (gaps["gap_lo"] > 0) | (gaps["gap_hi"] < 0)
+res = gamm.set_index("variable")
+
+
+def moves(d, lo, hi, toward_sign):
+    if lo <= 0 <= hi:
+        return "still"
+    return "toward" if d * toward_sign > 0 else "away"
+
+
+def period_labels(v):
+    g = gaps[gaps["variable"] == v].reset_index(drop=True)
+    out = {}
+    for i in range(1, len(g)):
+        start, end = g.loc[i - 1], g.loc[i]
+        key = f"{int(start['year'])}--{int(end['year'])}"
+        gsign = 1 if start["gap"] > 0 else -1              # canon above (+) or below (-)
+        n = moves(end["d_non"], end["d_non_lo"], end["d_non_hi"], gsign)      # toward canon
+        c = moves(end["d_can"], end["d_can_lo"], end["d_can_hi"], -gsign)     # toward non-canon
+        if not start["sig"]:                       # no gap to close
+            out[key] = "apart" if end["sig"] else "--"
+        elif (n, c) == ("toward", "toward"):
+            out[key] = "both"
+        elif "toward" in (n, c) and "away" in (n, c):
+            out[key] = "shared"
+        elif n == "toward":
+            out[key] = "N$\\rightarrow$C"
+        elif c == "toward":
+            out[key] = "C$\\rightarrow$N"
+        elif "away" in (n, c):
+            out[key] = "apart"
+        else:
+            out[key] = "--"
+    return out
+
+
+def category(v):
+    if res.loc[v, "p_diff_adj"] < ALPHA:
+        return "trajectory"
+    if res.loc[v, "p_group_adj"] < ALPHA:
+        return "stable gap"
+    return "no difference"
+
+
+d["category"] = d["variable"].map(category)
+grid = {v: period_labels(v) for v in d.loc[d["category"] == "trajectory", "variable"]}
+PERIODS = list(next(iter(grid.values())).keys())
+
+
+def cells(v):
+    """3 matrix columns: N->C periods | C->N periods | no convergence (rest)."""
+    cat = d.set_index("variable").loc[v, "category"]
+    if cat == "stable gap":
+        return "", "", "stable gap (parallel)"
+    if cat == "no difference":
+        return "", "", "no difference"
+    lab_ = grid[v]
+    nc = [p for p, l in lab_.items() if l in ("N$\\rightarrow$C", "both")]
+    cn = [p for p, l in lab_.items() if l in ("C$\\rightarrow$N", "both")]
+    apart = [p for p, l in lab_.items() if l == "apart"]
+    shared = [p for p, l in lab_.items() if l == "shared"]
+    rest = ([f"apart {', '.join(apart)}"] if apart else []) + ([f"shared trend {', '.join(shared)}"] if shared else [])
+    if not (nc or cn or rest):
+        rest = ["no clear movement"]
+    return ", ".join(nc), ", ".join(cn), "; ".join(rest)
+
+
+d[["toward_canon", "toward_non", "no_conv"]] = d["variable"].apply(lambda v: pd.Series(cells(v)))
+print(d[["variable", "distinctive", "category", "toward_canon", "toward_non", "no_conv"]].to_string(index=False))
+for v, l in grid.items():
+    print(f"{v:28s}", "  ".join(f"{p}:{x}" for p, x in l.items()))
+
+# %%
+# Table: direction matrix, distinctive block above non-distinctive block
+lines = []
+for flag, name in [(True, "Distinctive"), (False, "Non-distinctive")]:
+    sub = d[d["distinctive"] == flag]
+    for i, (_, r) in enumerate(sub.iterrows()):
+        label = f"\\multirow{{{len(sub)}}}{{*}}{{\\rotatebox{{90}}{{\\textbf{{{name}}}}}}}" if i == 0 else ""
+        lines.append(f"{label} & {lab(r['variable'])} & {r['toward_canon']} & {r['toward_non']} & {r['no_conv']} \\\\")
+    lines.append("\\midrule")
+lines[-1] = "\\bottomrule"
+matrix_all = (
+    "% preamble: \\usepackage{multirow}\n"
+    "\\begin{table}[htbp]\n\\centering\n\\small\n\\renewcommand{\\arraystretch}{1.15}\n"
+    "\\begin{tabular}{c l p{2.4cm} p{2.4cm} p{3.6cm}}\n\\toprule\n"
+    " & & \\textbf{Non-canon moves \\newline toward canon} & \\textbf{Canon moves \\newline toward non-canon} "
+    "& \\textbf{No convergence} \\\\\n\\midrule\n"
+    + "\n".join(lines)
+    + "\n\\end{tabular}\n"
+    "\\caption{Who moves toward whom, by period, for all features. \\textbf{Distinctive}: feature family with a "
+    "permutation importance clearly above zero in the classifier. Direction is assessed only where the canonical "
+    "trajectory differs from the non-canonical one (difference smooth significant); a group moves toward the other "
+    "if its curve changes (95\\% interval excluding 0) in the direction of the other group's level, while the other "
+    "does not move away. \\textbf{Shared trend}: one group moves toward, the other away, so the gap hardly changes. "
+    "\\textbf{Apart}: the gap opens. \\textbf{Stable gap}: level difference with parallel trajectories. "
+    "Period-by-period labels in Table~\\ref{tab:gamm_periods}.}\n\\label{tab:feature_types}\n\\end{table}"
+)
+
+# Table: period grid (appendix), trajectory features only
+gl = [f"{lab(v)} & " + " & ".join(grid[v][p] for p in PERIODS) + " \\\\" for v in grid]
+period_tab = (
+    "\\begin{table}[htbp]\n\\centering\n\\small\n\\begin{tabular}{l" + "c" * len(PERIODS) + "}\n\\toprule\n"
+    "Feature & " + " & ".join(PERIODS) + " \\\\\n\\midrule\n" + "\n".join(gl)
+    + "\n\\bottomrule\n\\end{tabular}\n"
+    "\\caption{Movement per period for features whose canonical trajectory differs from the non-canonical one. "
+    "N$\\rightarrow$C: non-canon moves toward canon; C$\\rightarrow$N: canon moves toward non-canon; both: both "
+    "move toward each other; shared: one moves toward, the other away (shared trend); apart: the gap opens; "
+    "--: no clear movement or no gap.}\n\\label{tab:gamm_periods}\n\\end{table}"
+)
+
+# Table: the gaps themselves (appendix)
+YRS = sorted(gaps["year"].unique())
+gl = []
+for _, r in d.iterrows():
+    g = gaps[gaps["variable"] == r["variable"]].set_index("year")
+    gl.append(f"{lab(r['variable'])} & " + " & ".join(
+        (f"\\textbf{{{g.loc[y, 'gap']:.2g}}}" if g.loc[y, "sig"] else f"{g.loc[y, 'gap']:.2g}") for y in YRS) + " \\\\")
+gap_tab = (
+    "\\begin{table}[htbp]\n\\centering\n\\small\n\\begin{tabular}{l" + "r" * len(YRS) + "}\n\\toprule\n"
+    "Feature & " + " & ".join(str(y) for y in YRS) + " \\\\\n\\midrule\n" + "\n".join(gl)
+    + "\n\\bottomrule\n\\end{tabular}\n"
+    "\\caption{Estimated gap between canonical and non-canonical texts (canon $-$ non-canon, in the feature's "
+    "units) at selected years, from the GAMMs (random effects excluded). Bold: 95\\% interval excludes 0.}\n"
+    "\\label{tab:gamm_gaps}\n\\end{table}"
+)
+(OUTPUT_DIR / "gamm_pattern_tables.tex").write_text(matrix_all + "\n\n" + period_tab + "\n\n" + gap_tab)
