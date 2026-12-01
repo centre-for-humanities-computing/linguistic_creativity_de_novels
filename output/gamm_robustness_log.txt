@@ -11,3 +11,65 @@ CTTR
 average_sentence_length
 average_word_length
 unigram_entropy_normalized
+bigram_entropy_normalized
+sentiment_avg
+sentiment_std
+start_avg
+end_avg
+end_mean_difference
+approximate_entropy
+active_passive_ratio
+nominal_style_ratio
+nominal_verb_ratio
+noun_ttr
+verb_ttr
+personal_pronoun_ratio
+function_word_ratio
+past_tense_ratio
+present_tense_ratio
+adjective_adverb_ratio
+dass_ratio
+avg_ndd
+std_ndd
+avg_mdd
+std_mdd
+Warning messages:
+1: In estimate.theta(theta, family, y, mu, scale = scale1, wt = G$w,  :
+  step failure in theta estimation
+2: In estimate.theta(theta, family, y, mu, scale = scale1, wt = G$w,  :
+  step failure in theta estimation
+3: In estimate.theta(theta, family, y, mu, scale = scale1, wt = G$w,  :
+  step failure in theta estimation
+                            variable         b p_group_adj edf_diff p_diff_adj
+1                flesch_reading_ease -4.17e-02     0.06894     4.08    0.02276
+2  wiener_sachtext_formel_variants_a  7.02e-02     0.13839     3.61    0.03858
+3  wiener_sachtext_formel_variants_b  6.92e-02     0.09042     3.69    0.03481
+4  wiener_sachtext_formel_variants_c  7.37e-02     0.01874     3.89    0.00562
+5                          zix_score -3.58e-01     0.77160     3.40    0.02352
+6                               MTLD  1.53e-02     1.00000     2.22    0.03858
+7                               CTTR -4.00e-02     1.00000     1.00    1.00000
+8            average_sentence_length  1.27e-01     0.00036     4.99    0.00000
+9                average_word_length -6.74e-05     1.00000     1.00    1.00000
+10        unigram_entropy_normalized  5.65e-02     0.77160    14.44    0.01109
+11         bigram_entropy_normalized  1.23e-01     0.28000     1.00    0.94205
+12                     sentiment_avg -1.79e-02     1.00000     2.37    1.00000
+13                     sentiment_std -3.72e-02     0.00201     1.68    1.00000
+14                         start_avg -2.56e-02     1.00000     1.00    1.00000
+15                           end_avg -3.20e-02     1.00000     1.00    1.00000
+16               end_mean_difference -1.33e-02     1.00000     1.00    1.00000
+17               approximate_entropy -1.52e-01     0.28000     5.84    1.00000
+18              active_passive_ratio  3.21e-02     1.00000     1.00    1.00000
+19               nominal_style_ratio  3.24e-02     0.56339     1.01    1.00000
+20                nominal_verb_ratio  2.70e-02     1.00000     1.01    1.00000
+21                          noun_ttr  1.46e-01     0.48415     2.43    0.94205
+22                          verb_ttr  1.42e-01     0.80474     1.00    0.64158
+23            personal_pronoun_ratio -8.01e-03     1.00000     1.01    1.00000
+24               function_word_ratio  3.26e-02     0.20650     2.67    1.00000
+25                  past_tense_ratio -9.47e-02     0.02945     2.43    1.00000
+26               present_tense_ratio  1.12e-01     0.47138     1.01    1.00000
+27            adjective_adverb_ratio  2.04e-02     1.00000    10.00    0.00322
+28                        dass_ratio  1.55e-01     0.04167     5.55    0.00000
+29                           avg_ndd  2.39e-02     0.25981     3.44    0.03858
+30                           std_ndd  3.67e-02     0.47138     3.21    0.02865
+31                           avg_mdd  2.78e-02     0.15046     5.94    0.00000
+32                           std_mdd  2.66e-02     0.56339     1.43    1.00000
